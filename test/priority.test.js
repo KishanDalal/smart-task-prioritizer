@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { calculatePriority, createTask } from "../src/priority.js";
+import {
+  calculatePriority,
+  createTask,
+  sortTasksByPriority,
+} from "../src/priority.js";
 
 describe("calculatePriority", () => {
   it("calculates priority score", () => {
@@ -84,5 +88,53 @@ describe("calculatePriority", () => {
     expect(() => createTask(123, 4, 4, 60)).toThrow(
       "Title must be a non-empty string",
     );
+  });
+});
+
+describe("sortTasksByPriority", () => {
+  it("sorts tasks from highest to lowest priority", () => {
+    const tasks = [
+      createTask("Read", 2, 2, 60),
+      createTask("Study", 5, 5, 30),
+      createTask("Exercise", 3, 3, 60),
+    ];
+
+    const sortedTasks = sortTasksByPriority(tasks);
+
+    expect(sortedTasks.map((task) => task.title)).toEqual([
+      "Study",
+      "Exercise",
+      "Read",
+    ]);
+  });
+
+  it("does not modify the original tasks array", () => {
+    const tasks = [
+      createTask("Read", 2, 2, 60),
+      createTask("Study", 5, 5, 30),
+      createTask("Exercise", 3, 3, 60),
+    ];
+
+    const originalOrder = tasks.map((task) => task.title);
+
+    sortTasksByPriority(tasks);
+
+    expect(tasks.map((task) => task.title)).toEqual(originalOrder);
+  });
+
+  it("preserves original order when priorities are equal", () => {
+    const tasks = [
+      createTask("Study", 4, 4, 60),
+      createTask("Read", 4, 4, 60),
+      createTask("Exercise", 4, 4, 60),
+    ];
+
+    const sortedTasks = sortTasksByPriority(tasks);
+
+    expect(sortedTasks.map((task) => task.title)).toEqual([
+      "Study",
+      "Read",
+      "Exercise",
+    ]);
   });
 });

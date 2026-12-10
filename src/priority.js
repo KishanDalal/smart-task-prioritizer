@@ -5,6 +5,33 @@ function calculatePriority(urgency, importance, estimatedEffort) {
   return 0.45 * urgency + 0.35 * importance + 0.2 * E;
 }
 
+function compareTasks(firstTask, secondTask) {
+  const prio1 = calculatePriority(
+    firstTask.urgency,
+    firstTask.importance,
+    firstTask.estimatedEffort,
+  );
+  const prio2 = calculatePriority(
+    secondTask.urgency,
+    secondTask.importance,
+    secondTask.estimatedEffort,
+  );
+
+  if (prio1 > prio2) {
+    return -1;
+  }
+
+  if (prio1 < prio2) {
+    return 1;
+  }
+  return 0;
+}
+
+function sortTasksByPriority(tasks) {
+  const sortedTasks = tasks.toSorted(compareTasks);
+  return sortedTasks;
+}
+
 function createTask(title, importance, urgency, estimatedEffort) {
   /// Validation
   validateRating(importance, "Importance");
@@ -36,4 +63,4 @@ function validateTitle(title) {
   }
 }
 
-export { calculatePriority, createTask };
+export { calculatePriority, createTask, sortTasksByPriority };
