@@ -63,4 +63,15 @@ function validateTitle(title) {
   }
 }
 
-export { calculatePriority, createTask, sortTasksByPriority };
+function filterTasksByCompletion(tasks, completed) {
+  return tasks.filter((task) => {
+    return task.completed === completed;
+  });
+}
+
+export {
+  calculatePriority,
+  createTask,
+  sortTasksByPriority,
+  filterTasksByCompletion,
+};

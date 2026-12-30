@@ -3,6 +3,7 @@ import {
   calculatePriority,
   createTask,
   sortTasksByPriority,
+  filterTasksByCompletion,
 } from "../src/priority.js";
 
 describe("calculatePriority", () => {
@@ -136,5 +137,54 @@ describe("sortTasksByPriority", () => {
       "Read",
       "Exercise",
     ]);
+  });
+});
+
+describe("filterTasksByCompletion", () => {
+  it("returns completed tasks only", () => {
+    const tasks = [
+      createTask("Study", 4, 5, 60),
+      createTask("Exercise", 3, 3, 30),
+      createTask("Read", 4, 4, 45),
+    ];
+
+    tasks[0].completed = true;
+    tasks[2].completed = true;
+
+    const filteredTasks = filterTasksByCompletion(tasks, true);
+
+    expect(filteredTasks.map((task) => task.title)).toEqual(["Study", "Read"]);
+  });
+
+  it("returns uncompleted tasks only", () => {
+    const tasks = [
+      createTask("Study", 4, 5, 60),
+      createTask("Exercise", 3, 3, 30),
+      createTask("Read", 4, 4, 45),
+    ];
+
+    tasks[0].completed = true;
+    tasks[2].completed = true;
+
+    const filteredTasks = filterTasksByCompletion(tasks, false);
+
+    expect(filteredTasks.map((task) => task.title)).toEqual(["Exercise"]);
+  });
+
+  it("does not modify the original tasks array", () => {
+    const tasks = [
+      createTask("Study", 4, 5, 60),
+      createTask("Exercise", 3, 3, 30),
+      createTask("Read", 4, 4, 45),
+    ];
+
+    tasks[0].completed = true;
+    tasks[2].completed = true;
+
+    const originalStatuses = tasks.map((task) => task.completed);
+
+    const filteredTasks = filterTasksByCompletion(tasks, true);
+    expect(filteredTasks).not.toBe(tasks);
+    expect(tasks.map((task) => task.completed)).toEqual(originalStatuses);
   });
 });
